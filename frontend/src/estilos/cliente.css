@@ -228,6 +228,47 @@ body.cliente {
 }
 .producto-consultar { font-size: 12.5px; font-weight: 500; color: var(--acento-2); }
 
+/* Home: una fila que se desliza. Llega hasta los bordes de la pantalla (sale del padding de .app)
+   y se ven 2 tarjetas y un pedazo de la tercera, que avisa que hay más. */
+.productos-fila {
+  display: flex;
+  gap: 10px;
+  margin-inline: -20px;
+  padding: 2px 20px 6px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 20px;
+  scrollbar-width: none;
+}
+.productos-fila::-webkit-scrollbar { display: none; }
+.productos-fila > * { flex: 0 0 calc((100% - 20px) / 2.3); scroll-snap-align: start; }
+
+.producto-mas {
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 16px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--acento-2);
+  background: var(--superficie-2);
+  border-style: dashed;
+  border-color: var(--borde-fuerte);
+}
+.producto-mas small { font-size: 12px; font-weight: 400; color: var(--texto-3); }
+.producto-mas-flecha {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 6px;
+  border-radius: var(--r-full);
+  border: 1px solid rgba(var(--acento-rgb), .45);
+  font-size: 18px;
+}
+
 .ver-todos { color: var(--acento-2); text-decoration: none; }
 .ver-todos:hover { text-decoration: underline; text-underline-offset: 3px; }
 

@@ -16,7 +16,34 @@ import { BotonTema } from "../../componentes/BotonTema.jsx";
 const catalogo = (ruta) => ({ clave: ruta, vigencia: VIGENCIA_CATALOGO });
 
 /** En la home van algunos productos; el resto, en /productos. */
-const PRODUCTOS_EN_INICIO = 4;
+const PRODUCTOS_EN_INICIO = 6;
+
+/**
+ * Una sola fila que se desliza con el dedo: ocupa la mitad de alto que una grilla y la
+ * tarjeta que queda cortada a la derecha avisa que hay más. Termina en "Ver todos".
+ * Los productos son un extra: si no hay o no cargaron, la sección no aparece (sin cartel de error).
+ */
+function FilaProductos({ lista }) {
+  if (lista.length === 0) return null;
+  return (
+    <section className="seccion" aria-labelledby="titulo-productos">
+      <div className="seccion-cab">
+        <h2 id="titulo-productos">Productos</h2>
+        {lista.length > PRODUCTOS_EN_INICIO
+          ? <Link className="eyebrow ver-todos" to="/productos">Ver los {lista.length} →</Link>
+          : <span className="eyebrow">De venta en el salón</span>}
+      </div>
+      <div className="productos-fila">
+        {lista.slice(0, PRODUCTOS_EN_INICIO).map((p) => <TarjetaProducto key={p.id} producto={p} />)}
+        <Link className="producto producto-mas" to="/productos">
+          <span className="producto-mas-flecha" aria-hidden="true">→</span>
+          <span>Ver todos</span>
+          <small>con detalle y precios</small>
+        </Link>
+      </div>
+    </section>
+  );
+}
 
 export default function Inicio() {
   const servicios = usePedido(() => api("/servicios"), [], catalogo("/servicios"));
@@ -79,26 +106,14 @@ export default function Inicio() {
   );
 }
 
-/** Productos, reseñas, dónde estamos y el pie. */
+/**
+ * Reseñas, productos, dónde estamos y el pie. Las reseñas van pegadas a los servicios
+ * (ayudan a decidir la reserva); los productos son un extra y se compran en el local,
+ * así que van al lado de la dirección.
+ */
 function Resto({ resenas, horarios, productos }) {
-  // Los productos son un extra: si no hay o no cargaron, la sección no aparece (sin cartel de error).
-  const lista = productos.datos ?? [];
   return (
     <>
-      {lista.length > 0 && (
-        <section className="seccion">
-          <div className="seccion-cab">
-            <h2>Productos</h2>
-            {lista.length > PRODUCTOS_EN_INICIO
-              ? <Link className="eyebrow ver-todos" to="/productos">Ver los {lista.length} →</Link>
-              : <span className="eyebrow">De venta en el salón</span>}
-          </div>
-          <div className="productos">
-            {lista.slice(0, PRODUCTOS_EN_INICIO).map((p) => <TarjetaProducto key={p.id} producto={p} />)}
-          </div>
-        </section>
-      )}
-
       {resenas.datos?.encuestas > 0 && (
         <section className="seccion">
           <div className="seccion-cab">
@@ -125,6 +140,8 @@ function Resto({ resenas, horarios, productos }) {
           ))}
         </section>
       )}
+
+      <FilaProductos lista={productos.datos ?? []} />
 
       <section className="seccion">
         <div className="seccion-cab"><h2>Dónde estamos</h2></div>
