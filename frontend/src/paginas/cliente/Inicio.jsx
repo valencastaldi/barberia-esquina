@@ -21,10 +21,9 @@ const PRODUCTOS_EN_INICIO = 6;
 /**
  * Una sola fila que se desliza con el dedo: ocupa la mitad de alto que una grilla y la
  * tarjeta que queda cortada a la derecha avisa que hay más. Termina en "Ver todos".
- * Los productos son un extra: si no hay o no cargaron, la sección no aparece (sin cartel de error).
+ * La sección está siempre: sin productos (o si no cargaron) muestra un aviso, sin cartel de error.
  */
 function FilaProductos({ lista }) {
-  if (lista.length === 0) return null;
   return (
     <section className="seccion" aria-labelledby="titulo-productos">
       <div className="seccion-cab">
@@ -33,14 +32,16 @@ function FilaProductos({ lista }) {
           ? <Link className="eyebrow ver-todos" to="/productos">Ver los {lista.length} →</Link>
           : <span className="eyebrow">De venta en el salón</span>}
       </div>
-      <div className="productos-fila">
+      {lista.length === 0
+        ? <div className="vacio">Pronto vas a ver acá nuestros productos.</div>
+        : <div className="productos-fila">
         {lista.slice(0, PRODUCTOS_EN_INICIO).map((p) => <TarjetaProducto key={p.id} producto={p} />)}
         <Link className="producto producto-mas" to="/productos">
           <span className="producto-mas-flecha" aria-hidden="true">→</span>
           <span>Ver todos</span>
           <small>con detalle y precios</small>
         </Link>
-      </div>
+      </div>}
     </section>
   );
 }
