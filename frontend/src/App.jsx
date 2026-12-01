@@ -8,6 +8,7 @@ import Encuesta from "./paginas/cliente/Encuesta.jsx";
 import NoEncontrada from "./paginas/cliente/NoEncontrada.jsx";
 import Privacidad from "./paginas/cliente/Privacidad.jsx";
 import Terminos from "./paginas/cliente/Terminos.jsx";
+import Productos from "./paginas/cliente/Productos.jsx";
 
 // El panel se descarga recién cuando alguien entra a /admin.
 const AdminApp = lazy(() => import("./admin/AdminApp.jsx"));
@@ -27,6 +28,7 @@ export default function App() {
     <Routes>
       <Route path="/" element={<Inicio />} />
       <Route path="/reservar" element={<Reservar />} />
+      <Route path="/productos" element={<Productos />} />
       <Route path="/turno/confirmado" element={<Confirmacion />} />
       <Route path="/cancelar/:token" element={<Cancelar />} />
       <Route path="/encuesta/:idTurno" element={<Encuesta />} />

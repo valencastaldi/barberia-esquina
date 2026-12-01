@@ -131,6 +131,25 @@ body.admin {
   .avatar.con-foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .avatar.grande { width: 76px; height: 76px; font-size: 24px; }
 
+  /* Foto de producto: cuadrada con puntas redondeadas (no círculo como la de perfil), fondo blanco. */
+  .miniatura-producto {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    overflow: hidden;
+    border-radius: var(--r-sm);
+    border: 1px solid var(--borde);
+    background: var(--superficie-2);
+    color: var(--texto-3);
+    font-size: 11px;
+  }
+  .miniatura-producto.con-foto { background: #FFFFFF; }
+  .miniatura-producto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .miniatura-producto.grande { width: 76px; height: 76px; }
+  .celda-producto { display: flex; align-items: center; gap: 12px; }
+
   .foto-perfil {
     display: flex;
     align-items: center;

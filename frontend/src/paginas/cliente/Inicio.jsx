@@ -8,16 +8,21 @@ import { decimal } from "../../lib/formato.js";
 import { estadoDelLocal, semanaResumida } from "../../lib/horarios.js";
 import { BarraCta, EstadoPedido, LayoutCliente } from "../../componentes/cliente/LayoutCliente.jsx";
 import { TarjetaServicio } from "../../componentes/cliente/TarjetaServicio.jsx";
+import { TarjetaProducto } from "../../componentes/cliente/TarjetaProducto.jsx";
 import { Logo } from "../../componentes/Logo.jsx";
 import { BotonTema } from "../../componentes/BotonTema.jsx";
 
 /** Lo de la home se guarda un rato: "Reservar" usa los mismos servicios sin volver a pedirlos. */
 const catalogo = (ruta) => ({ clave: ruta, vigencia: VIGENCIA_CATALOGO });
 
+/** En la home van algunos productos; el resto, en /productos. */
+const PRODUCTOS_EN_INICIO = 4;
+
 export default function Inicio() {
   const servicios = usePedido(() => api("/servicios"), [], catalogo("/servicios"));
   const horarios = usePedido(() => api("/horarios"), [], catalogo("/horarios"));
   const resenas = usePedido(() => api("/resenas"), [], catalogo("/resenas"));
+  const productos = usePedido(() => api("/productos"), [], catalogo("/productos"));
 
   // "Reservar" necesita también a los peluqueros: se piden ya, así el paso 2 aparece completo.
   useEffect(() => {
@@ -26,7 +31,7 @@ export default function Inicio() {
 
   // Lo que va debajo de los servicios aparece recién cuando llegó todo (y ya no se va):
   // si cada parte apareciera cuando llega su respuesta, empujaría lo que el cliente ya está mirando.
-  const todoListo = [servicios, horarios, resenas].every((p) => !p.cargando);
+  const todoListo = [servicios, horarios, resenas, productos].every((p) => !p.cargando);
   const [conResto, setConResto] = useState(todoListo);
   if (todoListo && !conResto) setConResto(true);
 
@@ -65,7 +70,7 @@ export default function Inicio() {
         )}
       </section>
 
-      {conResto && <Resto resenas={resenas} horarios={horarios} />}
+      {conResto && <Resto resenas={resenas} horarios={horarios} productos={productos} />}
 
       <BarraCta>
         <Link className="btn btn-primario btn-block" to="/reservar">Reservar turno</Link>
@@ -74,10 +79,26 @@ export default function Inicio() {
   );
 }
 
-/** Reseñas, dónde estamos y el pie. */
-function Resto({ resenas, horarios }) {
+/** Productos, reseñas, dónde estamos y el pie. */
+function Resto({ resenas, horarios, productos }) {
+  // Los productos son un extra: si no hay o no cargaron, la sección no aparece (sin cartel de error).
+  const lista = productos.datos ?? [];
   return (
     <>
+      {lista.length > 0 && (
+        <section className="seccion">
+          <div className="seccion-cab">
+            <h2>Productos</h2>
+            {lista.length > PRODUCTOS_EN_INICIO
+              ? <Link className="eyebrow ver-todos" to="/productos">Ver los {lista.length} →</Link>
+              : <span className="eyebrow">De venta en el salón</span>}
+          </div>
+          <div className="productos">
+            {lista.slice(0, PRODUCTOS_EN_INICIO).map((p) => <TarjetaProducto key={p.id} producto={p} />)}
+          </div>
+        </section>
+      )}
+
       {resenas.datos?.encuestas > 0 && (
         <section className="seccion">
           <div className="seccion-cab">

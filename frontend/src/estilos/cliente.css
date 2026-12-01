@@ -172,6 +172,68 @@ body.cliente {
 }
 .servicio[aria-pressed="true"] .precio { color: var(--acento-2); }
 
+/* ---------- Productos (vidriera, se consultan por WhatsApp) ---------- */
+.productos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+
+.producto {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: inherit;
+  text-decoration: none;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--r-md);
+  transition: border-color .15s ease, transform .15s ease;
+}
+.producto:hover { border-color: var(--borde-fuerte); }
+.producto:active { transform: scale(.99); }
+
+/* Las fotos se guardan cuadradas y con fondo blanco (lib/imagen.js, ajuste "contener"). */
+.producto-foto {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  background: #FFFFFF;
+  color: var(--texto-3);
+  border-bottom: 1px solid var(--borde);
+}
+.producto-foto:has(svg) { background: var(--superficie-2); }
+.producto-foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.producto-texto { display: flex; flex: 1; flex-direction: column; gap: 3px; padding: 11px 12px 12px; }
+.producto-marca {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--texto-3);
+}
+.producto-nombre { font-size: 14px; font-weight: 600; line-height: 1.3; }
+.producto-detalle {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--texto-2);
+}
+.producto-pie { margin-top: auto; padding-top: 6px; }
+.producto-precio {
+  font-family: var(--numeros);
+  font-size: 16px;
+  font-weight: 500;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.producto-consultar { font-size: 12.5px; font-weight: 500; color: var(--acento-2); }
+
+.ver-todos { color: var(--acento-2); text-decoration: none; }
+.ver-todos:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+.seccion-primera { margin-top: 6px; }
+.bajada-productos { margin-bottom: 16px; font-size: 14px; line-height: 1.5; color: var(--texto-2); }
+
 /* ---------- Pasos ---------- */
 .pasos {
   display: flex;
@@ -580,7 +642,7 @@ body.cliente {
 .cita figcaption { margin-top: 8px; font-size: 12.5px; color: var(--texto-3); }
 
 /* Foco visible con teclado */
-.servicio:focus-visible, .dia:focus-visible, .hora:focus-visible,
+.servicio:focus-visible, .producto:focus-visible, .ver-todos:focus-visible, .dia:focus-visible, .hora:focus-visible,
 .chip:focus-visible, .estrella:focus-visible, .btn:focus-visible, .enlace:focus-visible {
   outline: 2px solid var(--acento-2);
   outline-offset: 2px;

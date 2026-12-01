@@ -37,6 +37,8 @@ login, `no-store`, porque el panel tiene que ver en el momento lo que acaba de e
 | `GET /pagos` · `POST /pagos` | 👑 · 🔑 | *Extensión:* cobros y liquidación |
 | `GET /dashboard/barberos` | 👑 | *Extensión:* rendimiento por peluquero |
 | `GET /barberos/{id}/foto` · `POST /barberos/{id}/foto` · `DELETE /barberos/{id}/foto` | 🔓 · 👑 · 👑 | *Extensión:* foto de perfil del peluquero |
+| `GET /productos` · `POST /productos` · `PUT /productos/{id}` · `PATCH /productos/{id}/estado` · `DELETE /productos/{id}` | 🔓 · 👑 · 👑 · 👑 · 👑 | *Extensión:* vidriera de productos del local |
+| `GET /productos/{id}/foto` · `POST /productos/{id}/foto` · `DELETE /productos/{id}/foto` | 🔓 · 👑 · 👑 | *Extensión:* foto del producto |
 | `GET /opiniones` | 🔑 | Encuestas con promedio por peluquero, para todo el equipo |
 | `POST /turnos/panel` | 🔑 | *Extensión:* cargar un turno desde el panel (por teléfono o sin reserva) |
 | `PUT /turnos/{id}` · `DELETE /turnos/{id}` | 🔑 | *Extensión:* corregir o borrar un turno completado (y su cobro) |
@@ -318,6 +320,19 @@ Sin fechas: los últimos 30 días.
 - `DELETE /barberos/{id}/foto` 👑 → 204.
 
 `GET /barberos` y `GET /barberos/equipo` traen el campo `foto` (esa URL, o `null` si no tiene).
+
+### Productos
+
+Vidriera de lo que vende el local. No hay venta online: en la web, tocar un producto abre WhatsApp con la consulta escrita.
+
+- `GET /productos` 🔓 — los visibles. Con `?todos=true` y sesión, también los ocultos (para el panel).
+  `[{ "id": 3, "nombre": "Cera mate", "marca": "Reuzel", "descripcion": "…", "precio": 18500.00, "activo": true, "foto": "/api/v1/productos/3/foto?v=…" }]`.
+  `marca`, `descripcion`, `precio` y `foto` pueden venir en `null` (sin precio, la web muestra "Consultar precio").
+- `POST /productos` · `PUT /productos/{id}` 👑 — `{ "nombre": "Cera mate", "marca": "Reuzel", "descripcion": "…", "precio": 18500 }`. Solo `nombre` es obligatorio.
+- `PATCH /productos/{id}/estado` 👑 — `{ "activo": false }` lo oculta (por ejemplo, si se agotó).
+- `DELETE /productos/{id}` 👑 → 204. Se borra siempre (con su foto): no tiene historial.
+- `GET` · `POST` · `DELETE /productos/{id}/foto` — iguales que la foto de perfil de los peluqueros. El panel la manda
+  en 600x600, entera sobre fondo blanco.
 
 ### `GET /barberos/equipo` 👑 — ficha completa: email, teléfono, rol, comisión, activo, servicios y `diasAtencion`.
 

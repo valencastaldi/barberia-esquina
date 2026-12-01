@@ -12,6 +12,7 @@ import Clientes from "./paginas/Clientes.jsx";
 import Dashboard from "./paginas/Dashboard.jsx";
 import Peluqueros from "./paginas/Peluqueros.jsx";
 import Servicios from "./paginas/Servicios.jsx";
+import Productos from "./paginas/Productos.jsx";
 import Horarios from "./paginas/Horarios.jsx";
 import Opiniones from "./paginas/Opiniones.jsx";
 
@@ -32,6 +33,7 @@ export default function AdminApp() {
           <Route path="dashboard" element={<SoloDueno><Dashboard /></SoloDueno>} />
           <Route path="peluqueros" element={<SoloDueno><Peluqueros /></SoloDueno>} />
           <Route path="servicios" element={<SoloDueno><Servicios /></SoloDueno>} />
+          <Route path="productos" element={<SoloDueno><Productos /></SoloDueno>} />
           <Route path="horarios" element={<Horarios />} />
           <Route path="opiniones" element={<Opiniones />} />
           <Route path="*" element={<Navigate to="agenda" replace />} />
